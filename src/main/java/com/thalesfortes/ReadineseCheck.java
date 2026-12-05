@@ -1,0 +1,23 @@
+package com.thalesfortes;
+
+import org.eclipse.microprofile.health.HealthCheck;
+import org.eclipse.microprofile.health.HealthCheckResponse;
+import org.eclipse.microprofile.health.Readiness;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
+
+@Readiness
+public class ReadineseCheck implements HealthCheck {
+
+    @RestClient
+    StarWarsService starWarsService;
+
+    @Override
+    public HealthCheckResponse call(){
+
+        if (starWarsService.getStarsShips().contains(StarWarsService.MSG_ERROR)){
+            return HealthCheckResponse.down("NAO ESTOU PRONTO");
+        } else {
+            return HealthCheckResponse.up("ESTOU PRONTO");
+        }
+    }
+}

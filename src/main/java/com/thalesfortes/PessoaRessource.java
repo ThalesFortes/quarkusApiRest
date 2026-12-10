@@ -4,7 +4,7 @@ import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
-import java.awt.*;
+import io.micrometer.core.annotation.Counted;
 
 import java.util.List;
 
@@ -15,6 +15,7 @@ import java.util.List;
 public class PessoaRessource {
 
     @GET
+    @Counted(value = "counted.getPessoa")
     public List<Pessoa> getPessoa(){
         return Pessoa.listAll();
     }
